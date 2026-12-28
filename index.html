@@ -1,120 +1,687 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal portfolio of Abebe Wakuma — web development, database solutions and digital marketing.">
-  <meta name="theme-color" content="#0b1220">
-  <title>Abebe Wakuma | Web Developer & Digital Marketer</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta name="theme-color" content="#080d19">
+  <title>NEXORA AI — Your Intelligent Assistant</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: #080d19;
+      color: #f4f7ff;
+      min-height: 100vh;
+    }
+
+    button, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 260px;
+      background: #0d1423;
+      border-right: 1px solid #202a3c;
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #635bff, #00c6ff);
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .brand h2 {
+      font-size: 19px;
+      letter-spacing: 1px;
+    }
+
+    .brand small {
+      display: block;
+      color: #8c9ab1;
+      font-size: 10px;
+      margin-top: 3px;
+    }
+
+    .new-chat {
+      width: 100%;
+      padding: 13px;
+      background: #635bff;
+      border: 0;
+      border-radius: 11px;
+      color: white;
+      font-weight: 700;
+      margin-bottom: 26px;
+    }
+
+    .side-label {
+      color: #75849b;
+      font-size: 11px;
+      letter-spacing: 1.3px;
+      margin: 12px 8px;
+    }
+
+    .side-item {
+      padding: 12px;
+      color: #b9c5d8;
+      border-radius: 9px;
+      font-size: 13px;
+      margin-bottom: 5px;
+      cursor: pointer;
+    }
+
+    .side-item:hover {
+      background: #1b2639;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      border-top: 1px solid #202a3c;
+      padding-top: 18px;
+    }
+
+    .status {
+      font-size: 12px;
+      color: #9aabc2;
+      padding: 10px 5px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e0a33c;
+      margin-right: 7px;
+    }
+
+    .dot.online {
+      background: #27d99b;
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      height: 70px;
+      padding: 0 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #202a3c;
+      background: #0b1220;
+    }
+
+    header h3 {
+      font-size: 16px;
+    }
+
+    .model {
+      font-size: 12px;
+      color: #aebbd0;
+      background: #172238;
+      padding: 9px 13px;
+      border-radius: 20px;
+    }
+
+    .chat-area {
+      width: 100%;
+      max-width: 900px;
+      margin: auto;
+      padding: 35px 25px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .welcome {
+      text-align: center;
+      margin: auto 0;
+      padding: 35px 0;
+    }
+
+    .welcome-logo {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 22px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #635bff, #00c6ff);
+      box-shadow: 0 10px 50px #635bff33;
+    }
+
+    .welcome h1 {
+      font-size: clamp(28px, 5vw, 43px);
+      margin-bottom: 12px;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, #7d78ff, #00d5ff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .welcome p {
+      color: #93a2b8;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .suggestions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 650px;
+      margin: 30px auto 0;
+      width: 100%;
+    }
+
+    .suggestion {
+      padding: 16px;
+      text-align: left;
+      color: #d7e0f0;
+      background: #111c30;
+      border: 1px solid #26344b;
+      border-radius: 12px;
+      line-height: 1.5;
+      font-size: 13px;
+    }
+
+    .suggestion:hover {
+      border-color: #716aff;
+      background: #192640;
+    }
+
+    #messages {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding-bottom: 25px;
+    }
+
+    .message {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      line-height: 1.75;
+      font-size: 14px;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      background: #26334c;
+    }
+
+    .assistant .avatar {
+      background: linear-gradient(135deg, #635bff, #00c6ff);
+    }
+
+    .message-content {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .message-content strong {
+      color: #fff;
+    }
+
+    .message-name {
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #fff;
+    }
+
+    .copy-btn {
+      background: transparent;
+      color: #8999b2;
+      border: 0;
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    .typing {
+      color: #a5b5ce;
+      font-size: 13px;
+    }
+
+    .composer-wrap {
+      width: 100%;
+      max-width: 900px;
+      padding: 15px 25px 22px;
+      margin: 0 auto;
+    }
+
+    .composer {
+      background: #111b2d;
+      border: 1px solid #34435e;
+      border-radius: 17px;
+      padding: 13px;
+      box-shadow: 0 15px 40px #0003;
+    }
+
+    .composer textarea {
+      width: 100%;
+      min-height: 55px;
+      max-height: 180px;
+      resize: vertical;
+      color: white;
+      background: transparent;
+      border: 0;
+      outline: 0;
+      padding: 8px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .composer textarea::placeholder {
+      color: #7788a2;
+    }
+
+    .composer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .web-toggle {
+      color: #aebbd0;
+      font-size: 12px;
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .send-btn {
+      padding: 11px 20px;
+      background: linear-gradient(135deg, #635bff, #3279ed);
+      border: 0;
+      color: white;
+      font-weight: 700;
+      border-radius: 10px;
+    }
+
+    .send-btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .disclaimer {
+      text-align: center;
+      font-size: 10px;
+      color: #75849b;
+      margin-top: 12px;
+    }
+
+    .error {
+      color: #ff8585;
+      font-size: 13px;
+      margin: 10px 0;
+    }
+
+    @media(max-width: 700px) {
+      .sidebar {
+        display: none;
+      }
+
+      header {
+        height: 60px;
+        padding: 0 16px;
+      }
+
+      .chat-area {
+        padding: 20px 15px;
+      }
+
+      .composer-wrap {
+        padding: 10px 12px 16px;
+      }
+
+      .suggestions {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome {
+        margin: auto 0;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <header class="site-header">
-    <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="#home">AW<span>.</span></a>
-      <div class="tools"><button id="installBtn" hidden>Install app</button><button id="themeBtn" aria-label="Switch light or dark mode">◐</button></div>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-      <div class="nav-links" id="navLinks">
-        <a href="#about">About</a><a href="#services">Services</a>
-        <a href="#projects">Projects</a><a href="#skills">Skills</a>
-        <a class="nav-contact" href="#contact">Contact</a>
-      </div>
-    </nav>
-  </header>
+<div class="app">
 
-  <main>
-    <section class="hero container" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow">PERSONAL PORTFOLIO · 2026</p>
-        <h1>Hi, I'm <span>Abebe Wakuma.</span></h1>
-        <h2>Web Developer &amp; Digital Marketing Specialist</h2>
-        <p class="lead">I combine technology, creativity and digital strategy to build useful web experiences and help businesses strengthen their online presence.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#projects">Explore my work</a>
-          <a class="button secondary" href="#contact">Contact me</a>
-          <button class="button secondary" id="shareBtn" type="button">Share</button>
-          <button class="button secondary" id="printBtn" type="button">Save as PDF</button>
-        </div>
-        <p class="availability">Based in Addis Ababa, Ethiopia · Open to learning and project collaboration</p>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">N</div>
+      <div>
+        <h2>NEXORA AI</h2>
+        <small>INTELLIGENCE REDEFINED</small>
       </div>
-      <div class="hero-card" aria-label="Professional focus">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="monogram">AW</div>
-        <div class="hero-card-label"><span></span> DIGITAL SOLUTIONS</div>
+    </div>
+
+    <button class="new-chat" onclick="newChat()">＋ New Chat</button>
+
+    <div class="side-label">WORKSPACE</div>
+    <div class="side-item" onclick="newChat()">✦ AI Assistant</div>
+    <div class="side-item" onclick="focusInput()">✎ Ask anything</div>
+    <div class="side-item" onclick="toggleWeb()">⌕ Web Search</div>
+
+    <div class="sidebar-bottom">
+      <div class="status">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Checking server...</span>
       </div>
-    </section>
+      <div class="side-item">⚙ NEXORA AI</div>
+    </div>
+  </aside>
 
-    <section class="section container" id="about">
-      <div class="section-heading"><p class="eyebrow">INTRODUCTION</p><h2>About me</h2></div>
-      <div class="about-grid">
-        <p class="about-text">I am a technology-focused and creative professional interested in web development, database management, digital marketing and content creation. I enjoy turning ideas into practical digital solutions, learning new tools and communicating clearly throughout a project.</p>
-        <div class="fact-card"><strong>My approach</strong><p>Understand the goal, plan carefully, build thoughtfully and keep improving.</p></div>
-      </div>
-    </section>
+  <main class="main">
+    <header>
+      <h3>AI Assistant</h3>
+      <div class="model">✦ NEXORA Intelligence</div>
+    </header>
 
-    <section class="section section-soft" id="services">
-      <div class="container">
-        <div class="section-heading"><p class="eyebrow">WHAT I DO</p><h2>Services</h2><p class="section-intro">A growing skill set across websites, data and digital communication.</p></div>
-        <div class="card-grid three">
-          <article class="service-card"><div class="card-icon">⌘</div><h3>Web Development</h3><p>Responsive website interfaces and practical web solutions using HTML, CSS, JavaScript and PHP.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span></div></article>
-          <article class="service-card"><div class="card-icon">▤</div><h3>Database Solutions</h3><p>Relational database design, SQL queries and database-backed application concepts.</p><div class="tags"><span>MySQL</span><span>PostgreSQL</span><span>SQL</span></div></article>
-          <article class="service-card"><div class="card-icon">↗</div><h3>Digital Marketing</h3><p>Content planning, social media management, SEO research and campaign support.</p><div class="tags"><span>SEO</span><span>Social Media</span><span>Content</span></div></article>
-        </div>
-      </div>
-    </section>
+    <section class="chat-area">
+      <div class="welcome" id="welcome">
+        <div class="welcome-logo">N</div>
+        <h1>Welcome to <span class="gradient">NEXORA AI</span></h1>
+        <p>Your intelligent assistant for ideas, learning,<br>
+        creativity, coding and productivity.</p>
 
-    <section class="section container" id="projects">
-      <div class="section-heading"><p class="eyebrow">SELECTED WORK</p><h2>Featured projects</h2><p class="section-intro">A selection of projects and practical work to demonstrate my interests and technical skills.</p></div>
-      <div class="filters" role="group" aria-label="Filter projects"><button data-f="all" aria-pressed="true">All</button><button data-f="web" aria-pressed="false">Web</button><button data-f="data" aria-pressed="false">Database</button><button data-f="marketing" aria-pressed="false">Marketing</button></div>
-      <input id="search" class="search" type="search" placeholder="Search projects, e.g. MySQL" aria-label="Search projects">
-      <p id="noResults" role="status" hidden>No projects match. Try another word or choose All.</p>
-      <div class="project-grid">
-        <article class="project-card" data-cat="web data"><div class="project-art archive-art"><span>01 / DIGITAL ARCHIVE</span><b>Knowledge<br>Preserved.</b></div><div class="project-body"><p class="project-type">WEB PLATFORM</p><h3>Ajeem Odda Award – Digital Archive</h3><p>A digital archive and e-library concept for organizing Oromo biographies, literary works, poetry and multimedia resources.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>MySQL</span></div></div></article>
-        <article class="project-card" data-cat="data"><div class="project-art library-art"><span>02 / DATABASE SYSTEM</span><b>Library<br>Management.</b></div><div class="project-body"><p class="project-type">DATABASE DEVELOPMENT</p><h3>Digital Library</h3><p>A library management system database project covering books, members, borrowing records, overdue tracking and reporting concepts.</p><div class="tags"><span>MySQL</span><span>SQL</span><span>Database Design</span></div></div></article>
-        <article class="project-card" data-cat="web data"><div class="project-art tracer-art"><span>03 / WEB APPLICATION</span><b>Graduate<br>Pathways.</b></div><div class="project-body"><p class="project-type">WEB APPLICATION</p><h3>TVET Graduate Tracer System</h3><p>A web-based concept for graduate tracking, employment opportunities, surveys and institutional reporting.</p><div class="tags"><span>PHP</span><span>MySQL</span><span>Web Design</span></div></div></article>
-        <article class="project-card" data-cat="marketing"><div class="project-art marketing-art"><span>04 / DIGITAL CAMPAIGN</span><b>Connect.<br>Engage. Grow.</b></div><div class="project-body"><p class="project-type">DIGITAL MARKETING</p><h3>Social Media Campaign Planning</h3><p>Content calendar and channel planning for social platforms, including audience engagement and search-friendly content ideas.</p><div class="tags"><span>Content Strategy</span><span>SEO</span><span>Social Media</span></div></div></article>
-      </div>
-    </section>
+        <div class="suggestions">
+          <button class="suggestion"
+            onclick="suggest('Help me build a modern website.')">
+            💻 Build a modern website
+          </button>
 
-    <section class="section container" id="repos" hidden>
-      <div class="section-heading"><h2>Latest on GitHub</h2></div>
-      <ul id="repoList" class="repo-list"></ul>
-    </section>
+          <button class="suggestion"
+            onclick="suggest('Explain artificial intelligence simply.')">
+            🧠 Learn about AI
+          </button>
 
-    <section class="section section-soft" id="skills">
-      <div class="container">
-        <div class="section-heading"><p class="eyebrow">TOOLS & KNOWLEDGE</p><h2>Skills</h2></div>
-        <div class="skills-layout">
-          <div><h3>Development</h3><div class="skill-list"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PHP</span><span>Responsive Design</span><span>MySQL</span><span>PostgreSQL</span></div></div>
-          <div><h3>Digital marketing</h3><div class="skill-list"><span>SEO</span><span>Keyword Research</span><span>Social Media Management</span><span>Content Marketing</span><span>Campaign Planning</span><span>Audience Engagement</span></div></div>
+          <button class="suggestion"
+            onclick="suggest('Give me a business startup idea.')">
+            🚀 Discover startup ideas
+          </button>
+
+          <button class="suggestion"
+            onclick="suggest('Write a professional marketing strategy.')">
+            📈 Create marketing strategy
+          </button>
         </div>
       </div>
+
+      <div id="messages"></div>
+      <div id="errorBox" class="error"></div>
     </section>
 
-    <section class="section container" id="contact">
-      <div class="contact-panel">
-        <p class="eyebrow">LET'S CONNECT</p><h2>Have a project or idea?</h2>
-        <p>I'd be glad to hear about it. Contact me using the details below.</p>
-        <form id="contactForm" class="contact-form">
-          <label>Your name<input name="name" required autocomplete="name"></label>
-          <label>Message<textarea name="message" rows="4" required></textarea></label>
-          <button class="button primary">Open in email</button>
-          <p id="formStatus" role="status"></p>
-        </form>
-        <div class="contact-links">
-          <a href="mailto:wabu62010@gmail.com" id="emailLink">Email me</a>
-          <a href="https://www.linkedin.com/in/abebe-wakuma-5aa77041a/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/abu245" target="_blank" rel="noopener">GitHub</a>
+    <div class="composer-wrap">
+      <div class="composer">
+        <textarea id="prompt"
+          placeholder="Message NEXORA AI..."
+          rows="2"></textarea>
+
+        <div class="composer-bottom">
+          <label class="web-toggle">
+            <input type="checkbox" id="webSearch">
+            Web search
+          </label>
+
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+            Send ↑
+          </button>
         </div>
       </div>
-    </section>
+      <div class="disclaimer">
+        NEXORA AI can make mistakes. Verify important information.
+      </div>
+    </div>
   </main>
+</div>
 
-  <footer class="footer"><div class="container footer-inner"><span>© <span id="year"></span> Abebe Wakuma</span><span>Built with HTML, CSS &amp; JavaScript</span></div></footer>
-  <nav class="tabbar" aria-label="App navigation"><a href="#home">Home</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
-  <script src="script.js"></script>
+<script>
+  const promptBox = document.getElementById("prompt");
+  const messagesBox = document.getElementById("messages");
+  const welcome = document.getElementById("welcome");
+  const sendBtn = document.getElementById("sendBtn");
+  const errorBox = document.getElementById("errorBox");
+
+  let conversation = [];
+  let busy = false;
+
+  function setStatus(online) {
+    document.getElementById("statusDot").className =
+      online ? "dot online" : "dot";
+
+    document.getElementById("statusText").textContent =
+      online ? "Server connected" : "Server unavailable";
+  }
+
+  async function checkHealth() {
+    try {
+      const response = await fetch("/api/health");
+      if (!response.ok) throw new Error("Server unavailable");
+      const data = await response.json();
+      setStatus(Boolean(data.ok));
+    } catch {
+      setStatus(false);
+    }
+  }
+
+  function focusInput() {
+    promptBox.focus();
+  }
+
+  function toggleWeb() {
+    const checkbox = document.getElementById("webSearch");
+    checkbox.checked = !checkbox.checked;
+  }
+
+  function suggest(text) {
+    promptBox.value = text;
+    sendMessage();
+  }
+
+  function newChat() {
+    conversation = [];
+    messagesBox.innerHTML = "";
+    welcome.style.display = "block";
+    errorBox.textContent = "";
+    promptBox.value = "";
+    promptBox.focus();
+  }
+
+  function addMessage(role, text) {
+    welcome.style.display = "none";
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "message " + role;
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = role === "user" ? "You" : "N";
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+
+    const name = document.createElement("div");
+    name.className = "message-name";
+    name.textContent = role === "user" ? "You" : "NEXORA AI";
+
+    const body = document.createElement("div");
+    body.textContent = text;
+
+    content.appendChild(name);
+    content.appendChild(body);
+
+    if (role === "assistant") {
+      const copy = document.createElement("button");
+      copy.className = "copy-btn";
+      copy.textContent = "Copy response";
+      copy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+          copy.textContent = "Copied!";
+          setTimeout(() => copy.textContent = "Copy response", 1500);
+        } catch {
+          copy.textContent = "Copy unavailable";
+        }
+      };
+      content.appendChild(copy);
+    }
+
+    wrapper.appendChild(avatar);
+    wrapper.appendChild(content);
+    messagesBox.appendChild(wrapper);
+
+    window.scrollTo({
+      top: document.body.scrollHeight,
+      behavior: "smooth"
+    });
+  }
+
+  async function sendMessage() {
+    const message = promptBox.value.trim();
+
+    if (!message || busy) return;
+
+    busy = true;
+    sendBtn.disabled = true;
+    errorBox.textContent = "";
+    promptBox.value = "";
+
+    addMessage("user", message);
+
+    conversation.push({
+      role: "user",
+      content: message
+    });
+
+    const loading = document.createElement("div");
+    loading.className = "typing";
+    loading.textContent = "NEXORA AI is thinking...";
+    messagesBox.appendChild(loading);
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          input: conversation,
+          webSearch: document.getElementById("webSearch").checked
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Request failed.");
+      }
+
+      if (!data.text) {
+        throw new Error("The AI returned an empty response.");
+      }
+
+      loading.remove();
+
+      conversation.push({
+        role: "assistant",
+        content: data.text
+      });
+
+      addMessage("assistant", data.text);
+
+      if (Array.isArray(data.sources) && data.sources.length) {
+        const sourceList = document.createElement("div");
+        sourceList.style.margin = "12px 0 0 46px";
+        sourceList.style.fontSize = "12px";
+        sourceList.style.color = "#9aabc2";
+        sourceList.textContent = "Sources: ";
+
+        data.sources.forEach((source, index) => {
+          const link = document.createElement("a");
+          link.href = source.url;
+          link.textContent = source.title || source.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.style.color = "#8e9bff";
+          link.style.marginRight = "10px";
+          sourceList.appendChild(link);
+        });
+
+        messagesBox.appendChild(sourceList);
+      }
+
+    } catch (error) {
+      loading.remove();
+      conversation.pop();
+      errorBox.textContent = "Error: " + error.message;
+    } finally {
+      busy = false;
+      sendBtn.disabled = false;
+      promptBox.focus();
+    }
+  }
+
+  promptBox.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      sendMessage();
+    }
+  });
+
+  checkHealth();
+  setInterval(checkHealth, 30000);
+</script>
+
 </body>
 </html>
